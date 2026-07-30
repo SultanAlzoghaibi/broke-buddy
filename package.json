@@ -1,0 +1,16 @@
+{
+  "name": "broke-buddy",
+  "version": "1.0.0",
+  "description": "Chrome extension that detects checkout pages, compares the price against a **$100 balance stub**, redirects you to YouTube if you can't afford it, and roasts you via OpenAI if you can.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.185.1"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Broke Buddy",
+  "version": "0.3.3",
+  "description": "Detects checkout pages, blocks unaffordable purchases, and roasts your spending.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://*/*", "http://localhost:3847/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Broke Buddy"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*", "file:///*"],
+      "exclude_matches": ["https://www.youtube.com/*"],
+      "js": [
+        "src/sites/amazon.js",
+        "src/sites/stripe.js",
+        "src/sites/generic.js",
+        "src/sites/index.js",
+        "src/content.js"
+      ],
+      "css": ["src/shield.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["src/youtube-broke.js"],
+      "css": ["src/youtube-broke.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/overlay/overlay.html",
+        "src/overlay/overlay.css",
+        "src/overlay/overlay.js",
+        "src/overlay/face.js",
+        "lib/three.module.min.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

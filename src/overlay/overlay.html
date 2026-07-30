@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div id="backdrop"></div>
+  <div id="panel">
+    <div id="face-wrap">
+      <canvas id="face-canvas"></canvas>
+      <div id="face-glow"></div>
+      <div id="frozen-badge">PURCHASE FROZEN</div>
+    </div>
+    <div id="chat">
+      <div id="chat-header">
+        <span id="mode-badge">BROKE BUDDY</span>
+        <h2 id="headline">Are you sure?</h2>
+      </div>
+
+      <div id="stats">
+        <div class="stat">
+          <span class="stat-label">You have</span>
+          <span class="stat-value" id="stat-balance">$100</span>
+        </div>
+        <div class="stat-divider">→</div>
+        <div class="stat">
+          <span class="stat-label">Buying for</span>
+          <span class="stat-value" id="stat-price">$0</span>
+        </div>
+        <div class="stat-divider">=</div>
+        <div class="stat">
+          <span class="stat-label">Left after</span>
+          <span class="stat-value" id="stat-remaining">$0</span>
+        </div>
+      </div>
+
+      <div id="generating" hidden>
+        <span class="gen-dot"></span>
+        <span class="gen-dot"></span>
+        <span class="gen-dot"></span>
+        <span id="gen-label">AI is judging your choices...</span>
+      </div>
+
+      <div id="message-wrap" hidden>
+        <p id="message"></p>
+        <span id="cursor">|</span>
+      </div>
+
+      <div id="negotiation" hidden>
+        <div id="conv-thread"></div>
+        <div id="conv-compose">
+          <textarea id="conv-input" rows="2" placeholder="Beg for your purchase... why do you NEED this?"></textarea>
+          <button type="button" id="btn-send" class="btn btn-primary btn-send">Plead</button>
+        </div>
+        <p id="conv-hint">Every purchase needs approval — plead your case. ↑ TRUE unlocks · ↓ FALSE · 3 pleas = auto-yes</p>
+      </div>
+
+      <div id="final-message" hidden>
+        <div id="final-message-text"></div>
+        <span id="final-cursor">|</span>
+      </div>
+
+      <div id="actions" hidden>
+        <button type="button" id="btn-cancel" class="btn btn-secondary">Walk away</button>
+        <button type="button" id="btn-proceed" class="btn btn-primary" hidden>Complete purchase</button>
+      </div>
+
+      <div id="approved-banner" hidden>
+        <span class="approved-icon">😊</span>
+        <span id="approved-banner-text">Purchase unlocked — you're clear to buy</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="overlay.js"></script>
+</body>
+</html>

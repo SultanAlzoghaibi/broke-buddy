@@ -1,0 +1,58 @@
+/* Minimal loading pill — does not cover the page */
+#broke-buddy-page-shield {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  top: auto !important;
+  left: auto !important;
+  inset: auto !important;
+  z-index: 2147483646 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  pointer-events: none !important;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#broke-buddy-shield-inner {
+  text-align: center;
+  padding: 14px 20px;
+  background: rgba(14, 14, 20, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 162, 97, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  max-width: 280px;
+  pointer-events: auto;
+}
+
+#broke-buddy-shield-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #f4a261;
+  margin-bottom: 6px;
+}
+
+#broke-buddy-shield-msg {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
+
+#broke-buddy-shield-spinner {
+  width: 20px;
+  height: 20px;
+  margin: 10px auto 0;
+  border: 2px solid rgba(244, 162, 97, 0.2);
+  border-top-color: #f4a261;
+  border-radius: 50%;
+  animation: bb-spin 0.8s linear infinite;
+}
+
+@keyframes bb-spin {
+  to { transform: rotate(360deg); }
+}
